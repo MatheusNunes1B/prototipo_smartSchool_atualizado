@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart School</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- ===================== TELA 1: LOGIN ===================== -->
+  <div class="screen active" id="screen-login">
+    <div class="login-bg">
+      <div class="login-blob blob1"></div>
+      <div class="login-blob blob2"></div>
+    </div>
+    <div class="login-card">
+      <div class="logo-circle">
+        <img src="img/logo.png" alt="Logo" />
+      </div>
+      <div class="input-group">
+        <i class="fa fa-envelope input-icon"></i>
+        <input type="email" placeholder="Digite seu e-mail" id="login-email" />
+      </div>
+      <div class="input-group">
+        <i class="fa fa-lock input-icon"></i>
+        <input type="password" placeholder="Digite sua senha" id="login-senha" />
+        <i class="fa fa-eye input-icon-right toggle-password"></i>
+      </div>
+      <a href="#" class="forgot-link">Esqueceu sua senha ?</a>
+      <button class="btn-primary" id="btn-entrar">Entrar</button>
+      <div class="divider"><span>ou</span></div>
+      <div class="social-login">
+        <button class="social-btn google">
+          <img src="img/google.png" alt="Google" class="social-img" />
+        </button>
+        <button class="social-btn facebook">
+          <img src="img/facebook.png" alt="Facebook" class="social-img" />
+        </button>
+      </div>
+      <p class="register-text">Novo por aqui? <a href="#" class="link-red">Cadastre-se</a></p>
+    </div>
+  </div>
+
+  <!-- ===================== TELA 2: PAINEL ===================== -->
+  <div class="screen" id="screen-painel">
+    <div class="top-bar">
+      <div>
+        <p class="greeting">Olá, Carlos 👋</p>
+        <p class="sub-greeting">Tudo pronto para estudar?</p>
+      </div>
+      <div class="avatar-wrap">
+        <img src="img/perfil.png" class="avatar" alt="Avatar" id="avatar-painel" onclick="toggleMiniPerfil(event)" style="cursor:pointer;" />
+        <!-- MINI POPUP -->
+        <div class="mini-perfil hidden" id="mini-perfil" onclick="event.stopPropagation()">
+          <div class="mini-perfil-top">
+            <img src="img/perfil.png" class="mini-avatar" alt="Avatar" />
+            <div>
+              <p class="mini-nome">Carlos Silva</p>
+              <p class="mini-turma">3º Ano A — Ensino Médio</p>
+            </div>
+          </div>
+          <div class="mini-stats">
+            <div class="mini-stat">
+              <span class="mini-stat-val">8,4</span>
+              <span class="mini-stat-label">Média</span>
+            </div>
+            <div class="mini-stat-divider"></div>
+            <div class="mini-stat">
+              <span class="mini-stat-val">92%</span>
+              <span class="mini-stat-label">Presença</span>
+            </div>
+            <div class="mini-stat-divider"></div>
+            <div class="mini-stat">
+              <span class="mini-stat-val">🔥7</span>
+              <span class="mini-stat-label">Streak</span>
+            </div>
+          </div>
+          <button class="mini-btn-perfil" onclick="goTo('screen-perfil'); closeMiniPerfil()">
+            <i class="fa fa-user"></i> Ver perfil completo
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-content">
+      <div class="date-card">
+        <p class="date-label">Ter, Abril 26</p>
+        <p class="date-sub"><span class="date-num">4</span> tarefas para hoje</p>
+      </div>
+      <div class="quick-menu">
+        <div class="quick-item" onclick="goTo('screen-materiais')" style="cursor:pointer;">
+          <div class="quick-icon blue"><i class="fa fa-folder"></i></div>
+          <span>Materiais</span>
+        </div>
+        <div class="quick-item" onclick="goTo('screen-tarefas')" style="cursor:pointer;">
+          <div class="quick-icon blue"><i class="fa fa-tasks"></i></div>
+          <span>Tarefas</span>
+        </div>
+        <div class="quick-item" onclick="goTo('screen-eventos')" style="cursor:pointer;">
+          <div class="quick-icon red"><i class="fa fa-calendar"></i></div>
+          <span>Calendário</span>
+          <span class="badge-dot red-dot"></span>
+        </div>
+        <div class="quick-item" onclick="goTo('screen-mensagens')" style="cursor:pointer;">
+          <div class="quick-icon blue"><i class="fa fa-comment"></i></div>
+          <span>Mensagens</span>
+        </div>
+      </div>
+      <div class="section-header">
+        <span class="section-title">Proximas Tarefas</span>
+        <a href="#" class="ver-todas" onclick="goTo('screen-tarefas'); return false;">Ver todas</a>
+      </div>
+      <div class="task-item" onclick="goTo('screen-tarefas')" style="cursor:pointer;">
+        <div class="task-check done"><i class="fa fa-check"></i></div>
+        <div class="task-info">
+          <p class="task-name">Problemas de matemática</p>
+          <p class="task-date">Para amanhã, 09:00</p>
+        </div>
+        <i class="fa fa-ellipsis-h task-more"></i>
+      </div>
+      <div class="task-item" onclick="goTo('screen-tarefas')" style="cursor:pointer;">
+        <div class="task-check pending"><i class="fa fa-bookmark"></i></div>
+        <div class="task-info">
+          <p class="task-name">Redação sobre o meio ambiente</p>
+          <p class="task-date">Para amanhã, 11:00</p>
+        </div>
+        <i class="fa fa-ellipsis-h task-more"></i>
+      </div>
+      <div class="section-header">
+        <span class="section-title">Materiais Recentes</span>
+        <i class="fa fa-plus-circle add-icon"></i>
+      </div>
+      <div class="material-item">
+        <div class="mat-icon pdf"><i class="fa fa-file-pdf"></i></div>
+        <span class="mat-name">Lista de exercícios.pdf</span>
+      </div>
+      <div style="height: 80px;"></div>
+    </div>
+    <nav class="bottom-nav">
+      <button class="nav-btn active" onclick="goTo('screen-painel')"><i class="fa fa-home"></i><span>Início</span></button>
+      <button class="nav-btn" onclick="goTo('screen-materiais')"><i class="fa fa-book"></i><span>Materiais</span></button>
+      <button class="nav-btn" onclick="goTo('screen-mensagens')"><i class="fa fa-comment-dots"></i><span>Mensagens</span></button>
+      <button class="nav-btn" onclick="goTo('screen-eventos')"><i class="fa fa-calendar"></i><span>Eventos</span></button>
+    </nav>
+  </div>
+
+  <!-- ===================== TELA 3: MATERIAIS ===================== -->
+  <div class="screen" id="screen-materiais">
+    <div class="top-bar">
+      <div>
+        <p class="greeting">Materiais 📚</p>
+        <p class="sub-greeting">Suas tarefas e atividades</p>
+      </div>
+      <div class="avatar-wrap">
+        <img src="img/perfil.png" class="avatar" alt="Avatar" onclick="goTo('screen-perfil')" style="cursor:pointer;" />
+      </div>
+    </div>
+    <div class="scroll-content">
+      <div class="tabs">
+        <button class="tab active" id="tab-pendentes" onclick="switchTab('pendentes')">Pendentes</button>
+        <button class="tab" id="tab-concluidas" onclick="switchTab('concluidas')">Concluídas</button>
+      </div>
+      <div class="task-cards" id="lista-pendentes">
+        <div class="task-card" onclick="goTo('screen-tarefas')">
+          <div class="card-check done"><i class="fa fa-check"></i></div>
+          <div class="card-body">
+            <p class="card-title">Problemas de matemática</p>
+            <p class="card-sub">Para amanhã, 9:00</p>
+            <p class="card-desc">Lista de problemas resolvidos</p>
+          </div>
+        </div>
+        <div class="task-card" onclick="goTo('screen-tarefas')">
+          <div class="card-check fail"><i class="fa fa-times"></i></div>
+          <div class="card-body">
+            <p class="card-title">Redação sobre o meio ambiente</p>
+            <p class="card-sub">Para amanhã, 9:00</p>
+            <p class="card-desc">Lista de problemas resolvidos</p>
+          </div>
+        </div>
+        <div class="task-card" onclick="goTo('screen-tarefas')">
+          <div class="card-check done"><i class="fa fa-check"></i></div>
+          <div class="card-body">
+            <p class="card-title">Leitura capítulo 5</p>
+            <p class="card-sub">Para amanhã, 9:00</p>
+            <p class="card-desc">Lista de problemas resolvidos</p>
+          </div>
+        </div>
+        <div class="task-card" onclick="goTo('screen-tarefas')">
+          <div class="card-check fail"><i class="fa fa-times"></i></div>
+          <div class="card-body">
+            <p class="card-title">Mapa mental de história</p>
+            <p class="card-sub">Para amanhã, 9:00</p>
+            <p class="card-desc">Lista de problemas resolvidos</p>
+          </div>
+        </div>
+      </div>
+      <div class="task-cards hidden" id="lista-concluidas">
+        <div class="task-card">
+          <div class="card-check done"><i class="fa fa-check"></i></div>
+          <div class="card-body">
+            <p class="card-title">Exercícios de física</p>
+            <p class="card-sub">Ontem, 14:00</p>
+            <p class="card-desc">Capítulo 3 concluído</p>
+          </div>
+        </div>
+        <div class="task-card">
+          <div class="card-check done"><i class="fa fa-check"></i></div>
+          <div class="card-body">
+            <p class="card-title">Resumo de história</p>
+            <p class="card-sub">Ontem, 16:00</p>
+            <p class="card-desc">Páginas 40 a 55 resumidas</p>
+          </div>
+        </div>
+      </div>
+      <div style="height: 80px;"></div>
+    </div>
+    <nav class="bottom-nav">
+      <button class="nav-btn" onclick="goTo('screen-painel')"><i class="fa fa-home"></i><span>Início</span></button>
+      <button class="nav-btn active"><i class="fa fa-book"></i><span>Materiais</span></button>
+      <button class="nav-btn" onclick="goTo('screen-mensagens')"><i class="fa fa-comment-dots"></i><span>Mensagens</span></button>
+      <button class="nav-btn" onclick="goTo('screen-eventos')"><i class="fa fa-calendar"></i><span>Eventos</span></button>
+    </nav>
+  </div>
+
+  <!-- ===================== TELA 4: DETALHE DA TAREFA ===================== -->
+  <div class="screen" id="screen-tarefas">
+    <div class="detail-top-bar">
+      <button class="back-btn" onclick="goTo('screen-painel')"><i class="fa fa-arrow-left"></i></button>
+      <span class="detail-title">Tarefas</span>
+      <button class="search-btn"><i class="fa fa-search"></i></button>
+    </div>
+    <div class="scroll-content">
+      <div class="subject-badge">
+        <span>Matemática</span>
+        <i class="fa fa-check"></i>
+      </div>
+      <div class="detail-card">
+        <h2 class="detail-task-title">Problemas de matemática</h2>
+        <p class="detail-due">Para amanhã 09:00</p>
+        <div class="todo-section">
+          <p class="todo-label">A fazer</p>
+          <p class="todo-desc">Subir a lista de problemas resolvidos</p>
+        </div>
+        <button class="btn-enviar">Enviar Tarefa</button>
+        <div class="materials-section">
+          <p class="mat-section-title">Materiais da Tarefa</p>
+          <div class="mat-file">
+            <div class="mat-icon-sm pdf"><i class="fa fa-file-pdf"></i></div>
+            <div>
+              <p class="mat-file-name">Lista de problemas.pdf</p>
+              <p class="mat-file-date">Ontem</p>
+            </div>
+          </div>
+        </div>
+        <div class="instructions-section">
+          <p class="instr-title">Instruções</p>
+          <div class="instr-item">
+            <img src="https://img.icons8.com/color/40/user-male-circle--v1.png" class="instr-avatar" alt="Prof" />
+            <div class="instr-body">
+              <p class="instr-meta">Prof. Ricardo <span class="instr-time">Ontem, 20:30</span></p>
+              <p class="instr-text">Carlos lembre de conferir a fórmula de baskára antes de resolver a questão 3</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="height: 32px;"></div>
+    </div>
+  </div>
+
+  <!-- ===================== TELA 5: PERFIL ===================== -->
+  <div class="screen" id="screen-perfil">
+    <div class="perfil-header">
+      <button class="back-btn-perfil" onclick="goTo('screen-painel')"><i class="fa fa-arrow-left"></i></button>
+      <span class="perfil-header-title">Meu Perfil</span>
+      <div style="width:38px;"></div>
+    </div>
+
+    <div class="scroll-content">
+      <div class="perfil-capa">
+        <div class="perfil-capa-bg"></div>
+        <div class="perfil-foto-wrap">
+          <img src="img/perfil.png" class="perfil-foto" alt="Foto" />
+          <div class="perfil-foto-badge"><i class="fa fa-camera"></i></div>
+        </div>
+      </div>
+
+      <div class="perfil-info-card">
+        <p class="perfil-nome">Carlos Silva</p>
+        <p class="perfil-turma"><i class="fa fa-graduation-cap"></i>&nbsp; 3º Ano A — Ensino Médio</p>
+        <p class="perfil-escola"><i class="fa fa-school"></i>&nbsp; E.E. Prof. João Mendes</p>
+        <div class="perfil-stats-row">
+          <div class="perfil-stat-box">
+            <span class="perfil-stat-num">8,4</span>
+            <span class="perfil-stat-lbl">Média Geral</span>
+          </div>
+          <div class="perfil-stat-box">
+            <span class="perfil-stat-num">92%</span>
+            <span class="perfil-stat-lbl">Frequência</span>
+          </div>
+          <div class="perfil-stat-box">
+            <span class="perfil-stat-num">🔥 7</span>
+            <span class="perfil-stat-lbl">Dias seguidos</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="perfil-section-card">
+        <p class="perfil-section-title"><i class="fa fa-chart-bar"></i>&nbsp; Progresso por Matéria</p>
+
+        <div class="materia-row">
+          <div class="materia-info">
+            <span class="materia-nome">Matemática</span>
+            <span class="materia-nota nota-boa">9,0</span>
+          </div>
+          <div class="barra-bg"><div class="barra-fill azul" style="width:90%"></div></div>
+        </div>
+        <div class="materia-row">
+          <div class="materia-info">
+            <span class="materia-nome">Português</span>
+            <span class="materia-nota nota-boa">8,5</span>
+          </div>
+          <div class="barra-bg"><div class="barra-fill azul" style="width:85%"></div></div>
+        </div>
+        <div class="materia-row">
+          <div class="materia-info">
+            <span class="materia-nome">Biologia</span>
+            <span class="materia-nota nota-boa">8,0</span>
+          </div>
+          <div class="barra-bg"><div class="barra-fill azul" style="width:80%"></div></div>
+        </div>
+        <div class="materia-row">
+          <div class="materia-info">
+            <span class="materia-nome">História</span>
+            <span class="materia-nota nota-media">7,2</span>
+          </div>
+          <div class="barra-bg"><div class="barra-fill amarelo" style="width:72%"></div></div>
+        </div>
+        <div class="materia-row">
+          <div class="materia-info">
+            <span class="materia-nome">Física</span>
+            <span class="materia-nota nota-media">6,8</span>
+          </div>
+          <div class="barra-bg"><div class="barra-fill amarelo" style="width:68%"></div></div>
+        </div>
+        <div class="materia-row">
+          <div class="materia-info">
+            <span class="materia-nome">Química</span>
+            <span class="materia-nota nota-baixa">5,5</span>
+          </div>
+          <div class="barra-bg"><div class="barra-fill vermelho" style="width:55%"></div></div>
+        </div>
+      </div>
+
+      <div class="perfil-section-card">
+        <p class="perfil-section-title"><i class="fa fa-trophy"></i>&nbsp; Conquistas</p>
+        <div class="conquistas-grid">
+          <div class="conquista-item ativa">
+            <div class="conquista-icon">🔥</div>
+            <span class="conquista-label">Sequência 7</span>
+          </div>
+          <div class="conquista-item ativa">
+            <div class="conquista-icon">⭐</div>
+            <span class="conquista-label">Nota 10</span>
+          </div>
+          <div class="conquista-item ativa">
+            <div class="conquista-icon">📚</div>
+            <span class="conquista-label">Leitor</span>
+          </div>
+          <div class="conquista-item inativa">
+            <div class="conquista-icon">🏆</div>
+            <span class="conquista-label">Top Turma</span>
+          </div>
+          <div class="conquista-item inativa">
+            <div class="conquista-icon">💯</div>
+            <span class="conquista-label">Perfeito</span>
+          </div>
+          <div class="conquista-item inativa">
+            <div class="conquista-icon">🚀</div>
+            <span class="conquista-label">Destaque</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="perfil-section-card">
+        <p class="perfil-section-title"><i class="fa fa-id-card"></i>&nbsp; Informações</p>
+        <div class="info-row">
+          <span class="info-label">E-mail</span>
+          <span class="info-val">carlos@escola.edu.br</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Matrícula</span>
+          <span class="info-val">2024-0347</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Turno</span>
+          <span class="info-val">Manhã</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Responsável</span>
+          <span class="info-val">Maria Silva</span>
+        </div>
+      </div>
+
+      <button class="btn-sair" onclick="goTo('screen-login')">
+        <i class="fa fa-sign-out-alt"></i>&nbsp; Sair da conta
+      </button>
+
+      <div style="height: 40px;"></div>
+    </div>
+  </div>
+
+  <!-- ===================== TELA 6: EVENTOS ===================== -->
+  <div class="screen" id="screen-eventos">
+    <div class="top-bar">
+      <div>
+        <p class="greeting">Eventos 📅</p>
+        <p class="sub-greeting">Fique por dentro da escola</p>
+      </div>
+      <div class="avatar-wrap">
+        <img src="img/perfil.png" class="avatar" alt="Avatar" onclick="goTo('screen-perfil')" style="cursor:pointer;" />
+      </div>
+    </div>
+
+    <div class="scroll-content">
+      <div class="section-header" style="padding-top:20px;">
+        <span class="section-title">Próximos Eventos</span>
+        <span class="evento-count-badge">3 eventos</span>
+      </div>
+
+      <!-- Evento 1 -->
+      <div class="evento-item">
+        <div class="evento-icon-wrap verde">
+          <i class="fa fa-flask"></i>
+        </div>
+        <div class="evento-info">
+          <p class="evento-titulo">Feira de Ciências</p>
+          <p class="evento-desc">Apresentação de projetos no ginásio</p>
+          <p class="evento-data"><i class="fa fa-calendar-alt"></i>&nbsp; 30 de Abril</p>
+        </div>
+        <div class="evento-tag verde-tag">Em breve</div>
+      </div>
+
+      <!-- Evento 2 -->
+      <div class="evento-item">
+        <div class="evento-icon-wrap azul">
+          <i class="fa fa-pencil-alt"></i>
+        </div>
+        <div class="evento-info">
+          <p class="evento-titulo">Prova de Matemática</p>
+          <p class="evento-desc">Capítulos 4 e 5 — sala 203</p>
+          <p class="evento-data"><i class="fa fa-calendar-alt"></i>&nbsp; 02 de Maio</p>
+        </div>
+        <div class="evento-tag azul-tag">Prova</div>
+      </div>
+
+      <!-- Evento 3 -->
+      <div class="evento-item">
+        <div class="evento-icon-wrap vermelho">
+          <i class="fa fa-users"></i>
+        </div>
+        <div class="evento-info">
+          <p class="evento-titulo">Reunião de Pais</p>
+          <p class="evento-desc">Auditório principal — 19h00</p>
+          <p class="evento-data"><i class="fa fa-calendar-alt"></i>&nbsp; 05 de Maio</p>
+        </div>
+        <div class="evento-tag vermelho-tag">Reunião</div>
+      </div>
+
+      <!-- Evento 4 -->
+      <div class="evento-item">
+        <div class="evento-icon-wrap amarelo">
+          <i class="fa fa-running"></i>
+        </div>
+        <div class="evento-info">
+          <p class="evento-titulo">Gincana Esportiva</p>
+          <p class="evento-desc">Quadra coberta — equipes por turma</p>
+          <p class="evento-data"><i class="fa fa-calendar-alt"></i>&nbsp; 10 de Maio</p>
+        </div>
+        <div class="evento-tag amarelo-tag">Esporte</div>
+      </div>
+
+      <!-- Evento 5 -->
+      <div class="evento-item">
+        <div class="evento-icon-wrap azul">
+          <i class="fa fa-book-open"></i>
+        </div>
+        <div class="evento-info">
+          <p class="evento-titulo">Semana Cultural</p>
+          <p class="evento-desc">Arte, música e literatura na escola</p>
+          <p class="evento-data"><i class="fa fa-calendar-alt"></i>&nbsp; 19 de Maio</p>
+        </div>
+        <div class="evento-tag azul-tag">Cultura</div>
+      </div>
+
+      <div style="height: 80px;"></div>
+    </div>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn" onclick="goTo('screen-painel')"><i class="fa fa-home"></i><span>Início</span></button>
+      <button class="nav-btn" onclick="goTo('screen-materiais')"><i class="fa fa-book"></i><span>Materiais</span></button>
+      <button class="nav-btn" onclick="goTo('screen-mensagens')"><i class="fa fa-comment-dots"></i><span>Mensagens</span></button>
+      <button class="nav-btn active"><i class="fa fa-calendar"></i><span>Eventos</span></button>
+    </nav>
+  </div>
+
+  <!-- ===================== TELA 7: MENSAGENS ===================== -->
+  <div class="screen" id="screen-mensagens">
+
+    <!-- SUB-VIEW A: Lista de conversas -->
+    <div id="chat-list-view" style="display:flex; flex-direction:column; height:100%;">
+      <div class="top-bar">
+        <div>
+          <p class="greeting">Mensagens 💬</p>
+          <p class="sub-greeting">Suas conversas</p>
+        </div>
+        <div class="avatar-wrap">
+          <img src="img/perfil.png" class="avatar" alt="Avatar" onclick="goTo('screen-perfil')" style="cursor:pointer;" />
+        </div>
+      </div>
+
+      <div class="scroll-content">
+        <div class="section-header" style="padding-top:16px;">
+          <span class="section-title">Recentes</span>
+        </div>
+
+        <div class="chat-item" onclick="openChat('Prof. Ricardo', 'Lembre da fórmula de bháskara!', 'Hoje, 20:30', 'prof')">
+          <div class="chat-avatar-wrap">
+            <img src="https://img.icons8.com/color/48/user-male-circle--v1.png" class="chat-avatar" alt="Prof" />
+            <span class="chat-online-dot"></span>
+          </div>
+          <div class="chat-info">
+            <div class="chat-info-top">
+              <p class="chat-nome">Prof. Ricardo</p>
+              <span class="chat-hora">20:30</span>
+            </div>
+            <p class="chat-preview">Lembre da fórmula de bháskara!</p>
+          </div>
+        </div>
+
+        <div class="chat-item" onclick="openChat('Ana Clara', 'Você fez o resumo de história?', 'Hoje, 18:15', 'colega')">
+          <div class="chat-avatar-wrap">
+            <img src="https://img.icons8.com/color/48/user-female-circle--v1.png" class="chat-avatar" alt="Ana" />
+          </div>
+          <div class="chat-info">
+            <div class="chat-info-top">
+              <p class="chat-nome">Ana Clara</p>
+              <span class="chat-hora">18:15</span>
+            </div>
+            <p class="chat-preview">Você fez o resumo de história?</p>
+          </div>
+        </div>
+
+        <div class="chat-item" onclick="openChat('Profa. Fernanda', 'A redação deve ter no mínimo 30 linhas.', 'Ontem', 'prof')">
+          <div class="chat-avatar-wrap">
+            <img src="https://img.icons8.com/color/48/user-female-circle--v1.png" class="chat-avatar" alt="Fernanda" />
+          </div>
+          <div class="chat-info">
+            <div class="chat-info-top">
+              <p class="chat-nome">Profa. Fernanda</p>
+              <span class="chat-hora">Ontem</span>
+            </div>
+            <p class="chat-preview">A redação deve ter no mínimo 30 linhas.</p>
+          </div>
+        </div>
+
+        <div class="chat-item" onclick="openChat('Lucas Martins', 'Bora estudar junto amanhã?', 'Ontem', 'colega')">
+          <div class="chat-avatar-wrap">
+            <img src="https://img.icons8.com/color/48/user-male-circle--v1.png" class="chat-avatar" alt="Lucas" />
+          </div>
+          <div class="chat-info">
+            <div class="chat-info-top">
+              <p class="chat-nome">Lucas Martins</p>
+              <span class="chat-hora">Ontem</span>
+            </div>
+            <p class="chat-preview">Bora estudar junto amanhã?</p>
+          </div>
+        </div>
+
+        <div class="chat-item" onclick="openChat('Coordenação', 'Reunião amanhã às 7h30.', 'Seg', 'escola')">
+          <div class="chat-avatar-wrap">
+            <div class="chat-avatar-icon"><i class="fa fa-school"></i></div>
+          </div>
+          <div class="chat-info">
+            <div class="chat-info-top">
+              <p class="chat-nome">Coordenação</p>
+              <span class="chat-hora">Seg</span>
+            </div>
+            <p class="chat-preview">Reunião amanhã às 7h30.</p>
+          </div>
+        </div>
+
+        <div style="height: 80px;"></div>
+      </div>
+
+      <nav class="bottom-nav">
+        <button class="nav-btn" onclick="goTo('screen-painel')"><i class="fa fa-home"></i><span>Início</span></button>
+        <button class="nav-btn" onclick="goTo('screen-materiais')"><i class="fa fa-book"></i><span>Materiais</span></button>
+        <button class="nav-btn active"><i class="fa fa-comment-dots"></i><span>Mensagens</span></button>
+        <button class="nav-btn" onclick="goTo('screen-eventos')"><i class="fa fa-calendar"></i><span>Eventos</span></button>
+      </nav>
+    </div>
+
+    <!-- SUB-VIEW B: Conversa individual -->
+    <div id="chat-single-view" style="display:none; flex-direction:column; height:100%;">
+      <div class="detail-top-bar">
+        <button class="back-btn" onclick="backToList()"><i class="fa fa-arrow-left"></i></button>
+        <div class="chat-header-info">
+          <p id="chat-contact-name" class="detail-title" style="font-size:15px;"></p>
+          <p class="chat-header-status">Online</p>
+        </div>
+        <button class="search-btn"><i class="fa fa-ellipsis-v"></i></button>
+      </div>
+
+      <div class="scroll-content" id="msg-list">
+        <!-- Mensagens iniciais inseridas via JS ao abrir o chat -->
+      </div>
+
+      <div class="msg-input-bar">
+        <input type="text" id="msg-input" class="msg-input-field" placeholder="Digite uma mensagem..." />
+        <button class="msg-send-btn" onclick="sendMsg()">
+          <i class="fa fa-paper-plane"></i>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===================== MODAL MANUTENÇÃO ===================== -->
+  <div class="manut-overlay hidden" id="manut-overlay" onclick="closeManut()">
+    <div class="manut-modal" onclick="event.stopPropagation()">
+      <div class="manut-icon">🔧</div>
+      <p class="manut-title">Em Manutenção</p>
+      <p class="manut-desc">Esta seção está sendo preparada e estará disponível em breve!</p>
+      <button class="manut-btn" onclick="closeManut()">Entendido</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
